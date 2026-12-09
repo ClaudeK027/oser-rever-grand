@@ -44,6 +44,8 @@ interface ProfileCardProps {
   variant?: "speaker" | "team";
   name: string;
   role: string;
+  /** Ligne secondaire sous le rôle (team), ex. le parcours d'études */
+  detail?: string;
   description?: string;
   /** Courte bio / citation affichée dans la bulle flottante (team) */
   bio?: string;
@@ -58,6 +60,7 @@ export function ProfileCard({
   variant = "speaker",
   name,
   role,
+  detail,
   description,
   bio,
   image,
@@ -230,6 +233,11 @@ export function ProfileCard({
             </p>
             <span aria-hidden="true" className="h-px w-4 bg-[rgba(234,179,8,0.4)] group-hover:bg-[rgba(234,179,8,0.7)] transition-colors duration-500" />
           </div>
+          {detail && (
+            <p className="pt-1 font-sans text-[12px] leading-snug text-white/50 max-w-[16rem] mx-auto">
+              {detail}
+            </p>
+          )}
         </div>
       </motion.article>
     );

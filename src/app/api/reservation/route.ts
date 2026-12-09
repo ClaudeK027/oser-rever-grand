@@ -1,7 +1,16 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
+import { BILLETTERIE_OUVERTE } from "@/lib/billetterie";
 
 export async function POST(request: Request) {
+  // Billetterie fermée : aucune inscription ni modification d'inscription possible
+  if (!BILLETTERIE_OUVERTE) {
+    return NextResponse.json(
+      { error: "La billetterie est fermée." },
+      { status: 403 }
+    );
+  }
+
   try {
     const body = await request.json();
     

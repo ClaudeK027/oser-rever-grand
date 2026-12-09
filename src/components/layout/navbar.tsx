@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import FocusTrap from "focus-trap-react";
 import { socials } from "@/data/mock";
+import { BILLETTERIE_OUVERTE } from "@/lib/billetterie";
 
 export interface NavSubItem {
   label: string;
@@ -240,17 +241,19 @@ export function Navbar({ items = [] }: { items?: NavItem[] }) {
               </a>
             </div>
 
-            {/* CTA Réserver — always visible on desktop, pill on mobile */}
-            <Button
-              variant="primary"
-              size="sm"
-              magnetEffect
-              onClick={goToReservation}
-              className="hidden md:inline-flex"
-            >
-              Réserver
-              <Icon icon={ArrowRight} size="sm" className="ml-1.5" />
-            </Button>
+            {/* CTA Réserver — visible sur desktop quand la billetterie est ouverte */}
+            {BILLETTERIE_OUVERTE && (
+              <Button
+                variant="primary"
+                size="sm"
+                magnetEffect
+                onClick={goToReservation}
+                className="hidden md:inline-flex"
+              >
+                Réserver
+                <Icon icon={ArrowRight} size="sm" className="ml-1.5" />
+              </Button>
+            )}
 
             {/* Burger (mobile) — éditorial, bordure or, 3 traits custom */}
             <button
@@ -425,16 +428,18 @@ export function Navbar({ items = [] }: { items?: NavItem[] }) {
                   }}
                   className="pt-8"
                 >
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    magnetEffect
-                    onClick={goToReservation}
-                    className="w-full"
-                  >
-                    Réserver ma place
-                    <Icon icon={ArrowRight} size="sm" className="ml-2" />
-                  </Button>
+                  {BILLETTERIE_OUVERTE && (
+                    <Button
+                      variant="primary"
+                      size="lg"
+                      magnetEffect
+                      onClick={goToReservation}
+                      className="w-full"
+                    >
+                      Réserver ma place
+                      <Icon icon={ArrowRight} size="sm" className="ml-2" />
+                    </Button>
+                  )}
 
                   {/* Mobile Socials */}
                   <div className="flex items-center justify-center gap-8 pt-10">

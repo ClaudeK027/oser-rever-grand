@@ -123,8 +123,7 @@ export function SmartAvatar({
       )}>
         {initials}
       </span>
-      {/* Texture & Light effects */}
-      <div className="absolute inset-0 rounded-inherit bg-[url('/noise.png')] opacity-[0.03] mix-blend-overlay pointer-events-none" />
+      {/* Light effects */}
       <div className="absolute inset-0 rounded-inherit bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none" />
       <div className="absolute inset-0 rounded-inherit ring-1 ring-inset ring-white/20 pointer-events-none" />
     </div>

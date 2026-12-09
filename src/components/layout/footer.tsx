@@ -165,7 +165,7 @@ export function Footer() {
                   unoptimized
                 />
               </div>
-              <div className="font-serif text-heading-md text-white">ORG 2026</div>
+              <div className="font-serif text-heading-md text-white">ORG</div>
             </div>
             <Text variant="body-sm" className="text-white/40 max-w-[200px] text-center">
               Transformer la jeunesse gabonaise.

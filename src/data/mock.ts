@@ -32,6 +32,8 @@ export interface MembreEquipe {
   nom: string;
   prenom: string;
   titre: string;
+  /** Poste dans l'organisation (liste de l'organisateur, décembre 2026) */
+  poste?: string;
   image?: string;
   socials?: {
     linkedin?: string;
@@ -237,14 +239,16 @@ export const equipe: MembreEquipeFull[] = [
     nom: "MOUTOUBOU-LEBAMA",
     prenom: "Terance",
     titre: "Étudiant en Master Finance d'Entreprise",
+    poste: "Président et fondateur",
     image: "/infos%20site%20internet/membre-1.jpeg",
     socials: { linkedin: "https://www.linkedin.com/in/moutouboulebamaterance/" }
   },
   {
     id: "eq-2",
     nom: "ZANG",
-    prenom: "Prescillia",
+    prenom: "Priscillia",
     titre: "Titulaire d'un Master en Comptabilité",
+    poste: "Responsable financière",
     image: "/infos%20site%20internet/membre-2.jpeg",
     socials: { linkedin: "https://www.linkedin.com/in/priscillia1/" }
   },
@@ -253,6 +257,7 @@ export const equipe: MembreEquipeFull[] = [
     nom: "NYNGONE",
     prenom: "Auriane",
     titre: "Étudiante en Marketing et Communication",
+    poste: "Responsable de l’organisation",
     image: "/infos%20site%20internet/membre-3.jpeg",
     bio: "Aurianne d’ana est une jeune femme de 23 ans, actuellement en études dans le cadre d’un double diplôme en conseil en image, chef de projet événementiel, ainsi qu’en marketing et communication. En parallèle, elle exerce en tant que conseillère en image. Elle est la fondatrice et conseillère en image du programme Transformation, ainsi que la créatrice et fondatrice de la marque Holy Fashion. Elle est également à l'origine de « Journal intime d'une femme » (JIDF), une émission diffusée sur Canal Plus International et sur YouTube via la chaîne Evangel TV (EVTV), dont elle est la coordonnatrice et l'animatrice principale.",
     socials: { linkedin: "https://www.linkedin.com/in/aurianne-d’ana-nyngone-zue-b032ba225/" }
@@ -262,6 +267,7 @@ export const equipe: MembreEquipeFull[] = [
     nom: "ABAGHE EYA",
     prenom: "Dorline",
     titre: "Étudiante en Master Finance d'Entreprise",
+    poste: "Responsable communication",
     image: "/infos%20site%20internet/membre-4.jpeg",
     bio: "Étudiante gabonaise en master 2 Ingénierie Financière à Paris, je conjugue la rigueur des chiffres avec ma passion pour l'écriture. Auteure de plusieurs ouvrages, dont Femme Royale, ma mission est d’inspirer chacun à explorer son plein potentiel et à voir des vies se transformer. Devise : « Portée par la miséricorde de Dieu et dépendante de sa grâce. »",
     socials: { linkedin: "https://www.linkedin.com/in/dorline-abaghe-eya-205308223/" }
@@ -271,6 +277,7 @@ export const equipe: MembreEquipeFull[] = [
     nom: "OBIANG MVE",
     prenom: "Levy",
     titre: "Étudiant en Master Finance d'Entreprise",
+    poste: "Responsable des inscriptions",
     image: "/infos%20site%20internet/membre-5.jpeg",
     socials: { linkedin: "https://www.linkedin.com/in/lévy-junior-obiang-mve-108660225/" }
   },
@@ -279,6 +286,7 @@ export const equipe: MembreEquipeFull[] = [
     nom: "MOUDZIEGOU",
     prenom: "Loric",
     titre: "Étudiant en Master Finance de Marché",
+    poste: "Responsable des intervenants",
     image: "/infos%20site%20internet/membre-6.jpeg",
     socials: { linkedin: "https://www.linkedin.com/in/edy-loudi-b143471bb/" }
   },
@@ -287,6 +295,7 @@ export const equipe: MembreEquipeFull[] = [
     nom: "ESSONO ELLA",
     prenom: "Jeremy",
     titre: "Étudiant en Licence Psychologie",
+    poste: "Responsable logistique",
     image: "/infos%20site%20internet/membre-7.jpeg",
   },
   {
@@ -294,8 +303,128 @@ export const equipe: MembreEquipeFull[] = [
     nom: "MAYOMBO",
     prenom: "Gomez",
     titre: "Étudiant en Master Finance de Marché",
+    poste: "Coordinateur",
     image: "/infos%20site%20internet/membre-8.jpeg",
   },
+];
+
+// ─── Bilan de l'édition 2026 (texte de l'organisateur, décembre 2026) ───
+
+export const edition2026 = {
+  date: "30 juillet 2026",
+  horaires: "16h30 – 18h30",
+  lieu: "Centre de formation Basile ONDIMBA",
+  quartier: "Oloumi, Libreville",
+  theme:
+    "Jeunesse, innovation et entrepreneuriat : quelles opportunités pour bâtir le Gabon de demain ?",
+  inscrits: 160,
+  attendus: 100,
+};
+
+export interface Temoignage {
+  id: string;
+  nom: string;
+  qualite: "Intervenante" | "Intervenant" | "Participant" | "Participante";
+  citation: string;
+  image?: string;
+}
+
+export const temoignages: Temoignage[] = [
+  {
+    id: "tem-1",
+    nom: "Jessica ALLOGO",
+    qualite: "Intervenante",
+    citation:
+      "Un fabuleux événement qui a permis de partager avec la jeune génération comment créer et contribuer à bâtir une entreprise forte.",
+    image: "/infos%20site%20internet/speaker-1.avif",
+  },
+  {
+    id: "tem-2",
+    nom: "Franck Anthony EVOUNA",
+    qualite: "Intervenant",
+    citation:
+      "Félicitations pour cette belle réussite et cette impulsion donnée à la jeunesse gabonaise. Vivement les prochaines éditions !",
+    image: "/infos%20site%20internet/speaker-3.jpeg",
+  },
+  {
+    id: "tem-3",
+    nom: "Jordan",
+    qualite: "Participant",
+    citation:
+      "J’ai eu la chance d’écouter et de rencontrer ces entrepreneurs qui sont de véritables modèles de réussite pour moi.",
+  },
+  {
+    id: "tem-4",
+    nom: "Darleine",
+    qualite: "Participante",
+    citation:
+      "Je voulais me lancer, mais j’hésitais beaucoup. Après avoir écouté Madame Jessica ALLOGO, j’ai compris qu’il était temps de me lancer, de croire en moi et en mon projet.",
+  },
+  {
+    id: "tem-5",
+    nom: "Lisa",
+    qualite: "Participante",
+    citation:
+      "Ce fut un bel événement. Au-delà des conseils que j’ai pu retenir au cours de la conférence, j’ai également pu échanger et rencontrer d’autres jeunes Gabonais très inspirants.",
+  },
+];
+
+// ─── Partenaires de l'édition 2026 (ordre donné par l'organisateur) ───
+
+export interface Partenaire {
+  id: string;
+  nom: string;
+  logo: string;
+}
+
+export const partenaires: Partenaire[] = [
+  { id: "par-1", nom: "Tendance Shopping", logo: "/images/partenaires/tendance-shopping.png" },
+  { id: "par-2", nom: "Média « Pourquoi ? »", logo: "/images/partenaires/pourquoi.png" },
+  { id: "par-3", nom: "Emploi Stage Gabon", logo: "/images/partenaires/emploi-stage-gabon.png" },
+  { id: "par-4", nom: "Pep’s Digital", logo: "/images/partenaires/peps-digital.png" },
+  { id: "par-5", nom: "Molfa Market", logo: "/images/partenaires/molfa-market.png" },
+  { id: "par-6", nom: "Nehoko", logo: "/images/partenaires/nehoko.png" },
+  { id: "par-7", nom: "KC-LABS", logo: "/images/partenaires/kc-labs.webp" },
+];
+
+// ─── Galerie de l'édition 2026 ───
+// Photos reçues de l'organisateur (WhatsApp, déjà compressées). Les dimensions
+// servent à garder les proportions dans la grille ; l'ordre ci-dessous équilibre
+// les colonnes. Aucune photo d'enfant reconnaissable n'est publiée sans l'accord
+// de ses parents (la vue large « question-salle » est recadrée pour cette raison).
+
+export interface PhotoEdition {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+const photo = (fichier: string, alt: string, width: number, height: number): PhotoEdition => ({
+  src: `/images/edition-2026/${fichier}`,
+  alt,
+  width,
+  height,
+});
+
+export const galerie2026: PhotoEdition[] = [
+  photo("salle-et-scene.jpg", "La salle vue du fond, face à la scène et à l’écran d’accueil", 1080, 608),
+  photo("intervenant-au-micro.jpg", "Un intervenant prend la parole sur scène", 1080, 720),
+  photo("participante-pensive.jpg", "Une participante attentive dans le public", 1334, 2000),
+  photo("question-du-public.jpg", "Une participante pose une question au micro", 1080, 720),
+  photo("intervenante-sur-scene.jpg", "Une intervenante sur scène, micro en main", 720, 1080),
+  photo("question-salle.jpg", "Debout au milieu de la salle, un participant pose sa question", 1600, 780),
+  photo("public-attentif.jpg", "Le public écoute les échanges", 2000, 1334),
+  photo("participante-ecoute.jpg", "Une participante écoute les intervenants", 1066, 1600),
+  photo("salle-vue-de-face.jpg", "La salle comble, vue de face", 1080, 608),
+  photo("prise-de-notes.jpg", "Des participants prennent des notes", 1334, 2000),
+  photo("poignee-de-main.jpg", "Poignée de main devant le mur des partenaires", 2000, 1334),
+  photo("photocall-duo.jpg", "Deux participantes posent devant le mur des partenaires", 2000, 1334),
+  photo("photocall-invites.jpg", "Quatre invités posent devant le mur des partenaires", 1080, 720),
+  photo("participante.jpg", "Une participante dans le public", 1066, 1600),
+  photo("photocall-sourire.jpg", "Une participante sourit devant le mur des partenaires", 1334, 2000),
+  photo("photocall-tshirts.jpg", "Photo souvenir devant le mur des partenaires", 2000, 1334),
+  photo("photo-de-groupe.jpg", "L’équipe Oser Rêver Grand devant le mur des partenaires", 1600, 1066),
 ];
 
 // ─── Réseaux sociaux ───

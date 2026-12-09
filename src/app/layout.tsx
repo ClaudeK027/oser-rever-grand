@@ -3,7 +3,7 @@ import { inter, playfair } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Oser Rêver Grand — Conférence 2026 | Inspirer la Jeunesse Gabonaise",
+  title: "Oser Rêver Grand — Conférence pour la jeunesse gabonaise | Libreville",
   description:
     "La conférence \"Oser Rêver Grand\" vise à inspirer les jeunes gabonais à croire en leur potentiel, adopter une vision ambitieuse et transformer leurs rêves en actions concrètes.",
   keywords: [
@@ -13,9 +13,10 @@ export const metadata: Metadata = {
     "entrepreneuriat Gabon",
     "inspiration",
     "2026",
+    "2027",
   ],
   openGraph: {
-    title: "Oser Rêver Grand — Conférence 2026",
+    title: "Oser Rêver Grand — Conférence pour la jeunesse gabonaise",
     description:
       "Inspirer la jeunesse gabonaise à transformer ses rêves en actions concrètes.",
     type: "website",
@@ -34,7 +35,7 @@ const navigationItems = [
   { label: "L'Événement", href: "/#evenement" },
   { label: "Le Concept", href: "/#concept" },
   { label: "Les Intervenants", href: "/#intervenants" },
-  { label: "Le Programme", href: "/#programme" },
+  { label: "L'Édition 2026", href: "/#edition-2026" },
   { label: "L'Équipe", href: "/#equipe" },
 ];
 

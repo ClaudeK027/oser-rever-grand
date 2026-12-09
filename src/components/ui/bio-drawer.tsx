@@ -36,6 +36,7 @@ interface BioDrawerProps {
   member: {
     name: string;
     role: string;
+    detail?: string;
     bio?: string;
     image?: string;
     linkedinUrl?: string;
@@ -94,6 +95,11 @@ export function BioDrawer({ isOpen, onClose, member }: BioDrawerProps) {
                   <Text variant="caption" className="text-accent uppercase tracking-widest text-[10px] font-bold">
                     {member.role}
                   </Text>
+                  {member.detail && (
+                    <Text variant="body-sm" className="text-white/50 leading-snug">
+                      {member.detail}
+                    </Text>
+                  )}
                 </div>
               </div>
 
