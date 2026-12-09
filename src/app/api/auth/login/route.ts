@@ -1,7 +1,14 @@
 import { NextResponse } from "next/server";
-import { verifyCredentials, createToken, COOKIE_NAME } from "@/lib/auth";
+import { verifyCredentials, createToken, adminEstConfigure, COOKIE_NAME } from "@/lib/auth";
 
 export async function POST(request: Request) {
+  if (!adminEstConfigure()) {
+    return NextResponse.json(
+      { error: "Espace admin non configuré : variables d'environnement manquantes." },
+      { status: 503 }
+    );
+  }
+
   try {
     const { email, password } = await request.json();
 

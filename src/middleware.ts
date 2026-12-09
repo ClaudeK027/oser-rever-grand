@@ -3,9 +3,13 @@ import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 
 const COOKIE_NAME = "org-admin-token";
-const JWT_SECRET = new TextEncoder().encode(
-  "org-admin-secret-key-2026-do-not-share"
-);
+// Clé de signature des sessions : variable d'environnement AUTH_SECRET
+// (voir src/lib/auth.ts). Sans elle, l'admin reste fermé.
+function cleSession(): Uint8Array | null {
+  const secret = process.env.AUTH_SECRET;
+  if (!secret || secret.length < 32) return null;
+  return new TextEncoder().encode(secret);
+}
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -13,13 +17,14 @@ export async function middleware(request: NextRequest) {
   // Ne protéger que les pages /admin (pas /admin/login)
   if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
     const token = request.cookies.get(COOKIE_NAME)?.value;
+    const cle = cleSession();
 
-    if (!token) {
+    if (!token || !cle) {
       return NextResponse.redirect(new URL("/admin/login", request.url));
     }
 
     try {
-      await jwtVerify(token, JWT_SECRET);
+      await jwtVerify(token, cle);
       return NextResponse.next();
     } catch {
       // Token invalide ou expiré
