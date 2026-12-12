@@ -115,17 +115,6 @@ export const intervenants: Intervenant[] = [
     }
   },
   {
-    id: "int-2",
-    nom: "Jordan",
-    prenom: "Braddy",
-    role: "Entrepreneur & Réalisateur",
-    description: "Entrepreneur et réalisateur passionné par l'image et l'innovation.",
-    image: "/infos%20site%20internet/speaker-2.jpeg",
-    socials: {
-      linkedin: "https://www.linkedin.com/in/braddy-jordan-463a31214/"
-    }
-  },
-  {
     id: "int-3",
     nom: "EVOUNA",
     prenom: "Franck Anthony",
